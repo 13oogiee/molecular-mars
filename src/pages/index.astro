@@ -1,0 +1,443 @@
+---
+// ──────────────────────────────────────────────────────────────
+// CLIENT CONFIG — edit this whole object per business and the
+// entire page updates. This is the only thing you change for
+// most new clients.
+// ──────────────────────────────────────────────────────────────
+const business = {
+  name: "Lila Nail Studio",
+  tagline: "Beautifully crafted nails in the heart of Garden Grove.",
+  phone: "(714) 555-0182",
+  phoneRaw: "+17145550182",
+  address: "12345 Garden Grove Blvd, Garden Grove, CA 92843",
+  rating: "4.9",
+  reviewCount: "312",
+  hours: [
+    { day: "Monday – Friday", time: "9:00 AM – 7:00 PM" },
+    { day: "Saturday", time: "9:00 AM – 6:00 PM" },
+    { day: "Sunday", time: "10:00 AM – 5:00 PM" },
+  ],
+  services: [
+    { name: "Classic Manicure", price: "$25", desc: "Shape, cuticle care, polish — the essentials, done right." },
+    { name: "Gel Manicure", price: "$40", desc: "Long-lasting gel polish, two weeks of perfect shine." },
+    { name: "Gel-X Extensions", price: "$65", desc: "Soft gel tips for length, strength, and any shape you want." },
+    { name: "Classic Pedicure", price: "$35", desc: "Soak, scrub, polish, and a moment of pure quiet." },
+    { name: "Deluxe Pedicure", price: "$55", desc: "Hot stones, clay mask, and an extended foot massage." },
+    { name: "Custom Nail Art", price: "from $10", desc: "Chrome, French, 3D charms — anything you can imagine." },
+  ],
+  reviews: [
+    { quote: "Best mani-pedi in OC. My nails have never looked better and the salon is spotless.", name: "Sarah M.", rating: 5 },
+    { quote: "Lila is a true artist. I show her any photo and she nails it every single time.", name: "Janet K.", rating: 5 },
+    { quote: "Super friendly, super clean, and my gel lasts a solid three weeks. Found my spot.", name: "Maria R.", rating: 5 },
+  ],
+};
+
+const mapsEmbed = `https://maps.google.com/maps?q=${encodeURIComponent(business.address)}&z=15&output=embed`;
+const mapsLink  = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(business.address)}`;
+---
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{business.name} — Nail Salon in Garden Grove, CA</title>
+  <meta name="description" content={business.tagline} />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ─── NAV ─── -->
+  <header class="nav">
+    <a href="/" class="logo">{business.name}</a>
+    <nav class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#about">About</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <a href={`tel:${business.phoneRaw}`} class="btn btn-primary nav-btn">Book Now</a>
+  </header>
+
+  <!-- ─── HERO ─── -->
+  <section class="hero">
+    <div class="hero-text">
+      <div class="rating-pill">
+        <span class="stars">★★★★★</span>
+        <span class="rating-text">{business.rating} · {business.reviewCount}+ Google reviews</span>
+      </div>
+      <h1>{business.tagline}</h1>
+      <p class="lede">Walk-ins welcome. Custom nail art, gel-X extensions, and the cleanest, most relaxing space in town.</p>
+      <div class="cta-row">
+        <a href={`tel:${business.phoneRaw}`} class="btn btn-primary">Book Appointment</a>
+        <a href="#services" class="btn btn-secondary">See Services</a>
+      </div>
+    </div>
+    <div class="hero-image" style="background-image: url('https://picsum.photos/seed/nail-hero/900/1100')"></div>
+  </section>
+
+  <!-- ─── SERVICES ─── -->
+  <section id="services" class="section">
+    <div class="section-header">
+      <span class="eyebrow">Services</span>
+      <h2>Everything your nails need.</h2>
+      <p class="section-sub">Transparent pricing. No upsells. Add nail art à la carte.</p>
+    </div>
+    <div class="services-grid">
+      {business.services.map(s => (
+        <div class="service-card">
+          <div class="service-head">
+            <h3>{s.name}</h3>
+            <span class="price">{s.price}</span>
+          </div>
+          <p>{s.desc}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- ─── GALLERY ─── -->
+  <section id="gallery" class="section section-light">
+    <div class="section-header">
+      <span class="eyebrow">Gallery</span>
+      <h2>Recent work.</h2>
+    </div>
+    <div class="gallery">
+      {[1,2,3,4,5,6,7,8].map(i => (
+        <div class="gallery-item" style={`background-image: url('https://picsum.photos/seed/nails${i}/600/600')`}></div>
+      ))}
+    </div>
+  </section>
+
+  <!-- ─── ABOUT ─── -->
+  <section id="about" class="section about">
+    <div class="about-image" style="background-image: url('https://picsum.photos/seed/salon-interior/800/900')"></div>
+    <div class="about-text">
+      <span class="eyebrow">About</span>
+      <h2>Run by artists, not chains.</h2>
+      <p>{business.name} is a small, family-owned salon in Garden Grove. We've spent over a decade perfecting the craft of long-lasting, beautiful nails — and we believe self-care should feel personal, not assembly-line.</p>
+      <p>Every set is done one-on-one. Every tool is sanitized in-house. Every guest leaves feeling like the most important person of the day.</p>
+    </div>
+  </section>
+
+  <!-- ─── REVIEWS ─── -->
+  <section class="section">
+    <div class="section-header">
+      <span class="eyebrow">Reviews</span>
+      <h2>What our clients say.</h2>
+    </div>
+    <div class="reviews-grid">
+      {business.reviews.map(r => (
+        <div class="review-card">
+          <div class="stars">{"★".repeat(r.rating)}</div>
+          <blockquote>{r.quote}</blockquote>
+          <cite>— {r.name}</cite>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- ─── VISIT / CONTACT ─── -->
+  <section id="visit" class="section section-dark">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <span class="eyebrow light">Visit</span>
+        <h2>We'd love to see you.</h2>
+        <p class="address">{business.address}</p>
+        <p><a href={`tel:${business.phoneRaw}`} class="phone-link">{business.phone}</a></p>
+        <div class="hours">
+          {business.hours.map(h => (
+            <div class="hours-row">
+              <span>{h.day}</span>
+              <span>{h.time}</span>
+            </div>
+          ))}
+        </div>
+        <div class="contact-cta">
+          <a href={`tel:${business.phoneRaw}`} class="btn btn-primary">Call to Book</a>
+          <a href={mapsLink} target="_blank" rel="noopener" class="btn btn-secondary">Get Directions</a>
+        </div>
+      </div>
+      <div class="map">
+        <iframe src={mapsEmbed} width="100%" height="100%" style="border:0;" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer>
+    <p class="footer-brand">{business.name}</p>
+    <p class="footer-meta">© {new Date().getFullYear()} {business.name}. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
+
+<style is:global>
+  :root {
+    --bg: #FAF6F1;
+    --bg-alt: #F2EAE0;
+    --dark: #1F1815;
+    --text: #2A2220;
+    --muted: #7A6A63;
+    --accent: #B0697A;
+    --line: #E8DED3;
+    --serif: 'Fraunces', Georgia, serif;
+    --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--sans);
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 {
+    font-family: var(--serif);
+    font-weight: 500;
+    line-height: 1.1;
+    margin: 0;
+    letter-spacing: -0.02em;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  /* ── Buttons ── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 22px;
+    border-radius: 999px;
+    font-weight: 500;
+    font-size: 15px;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    border: none;
+  }
+  .btn-primary { background: var(--dark); color: var(--bg); }
+  .btn-primary:hover { background: var(--accent); }
+  .btn-secondary { background: transparent; color: var(--dark); border: 1px solid var(--dark); }
+  .btn-secondary:hover { background: var(--dark); color: var(--bg); }
+
+  /* ── Nav ── */
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 6vw;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(250, 246, 241, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .logo { font-family: var(--serif); font-size: 22px; font-weight: 600; color: var(--dark); }
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a { font-size: 15px; color: var(--muted); transition: color 0.2s; }
+  .nav-links a:hover { color: var(--dark); }
+  .nav-btn { padding: 10px 20px; font-size: 14px; }
+
+  /* ── Hero ── */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 80vh;
+    align-items: center;
+    gap: 60px;
+    padding: 80px 6vw;
+  }
+  .hero-text { max-width: 540px; }
+  .rating-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--bg-alt);
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 14px;
+    margin-bottom: 24px;
+  }
+  .stars { color: var(--accent); letter-spacing: 2px; }
+  .rating-text { color: var(--muted); }
+  .hero h1 { font-size: clamp(40px, 5vw, 64px); margin-bottom: 20px; }
+  .lede { font-size: 18px; color: var(--muted); margin-bottom: 32px; }
+  .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .hero-image {
+    width: 100%;
+    height: 600px;
+    background-size: cover;
+    background-position: center;
+    border-radius: 16px;
+  }
+
+  /* ── Sections ── */
+  .section { padding: 100px 6vw; }
+  .section-light { background: var(--bg-alt); }
+  .section-dark { background: var(--dark); color: var(--bg); }
+  .section-header { text-align: center; max-width: 700px; margin: 0 auto 60px; }
+  .eyebrow {
+    display: inline-block;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  .eyebrow.light { color: var(--bg-alt); opacity: 0.7; }
+  .section-header h2 { font-size: clamp(32px, 4vw, 48px); margin-bottom: 16px; }
+  .section-sub { color: var(--muted); font-size: 16px; }
+
+  /* ── Services ── */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .service-card {
+    padding: 32px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .service-card:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(31, 24, 21, 0.08); }
+  .service-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; gap: 10px; }
+  .service-head h3 { font-size: 22px; }
+  .price { font-family: var(--serif); font-weight: 600; color: var(--accent); font-size: 18px; }
+  .service-card p { color: var(--muted); font-size: 15px; margin: 0; }
+
+  /* ── Gallery ── */
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .gallery-item {
+    aspect-ratio: 1;
+    background-size: cover;
+    background-position: center;
+    border-radius: 10px;
+    transition: transform 0.3s;
+  }
+  .gallery-item:hover { transform: scale(1.03); }
+
+  /* ── About ── */
+  .about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .about-image {
+    aspect-ratio: 4/5;
+    background-size: cover;
+    background-position: center;
+    border-radius: 16px;
+  }
+  .about-text h2 { font-size: clamp(32px, 4vw, 44px); margin-bottom: 24px; }
+  .about-text p { color: var(--muted); margin: 0 0 16px; font-size: 17px; line-height: 1.6; }
+
+  /* ── Reviews ── */
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .review-card {
+    padding: 32px;
+    background: var(--bg-alt);
+    border-radius: 14px;
+  }
+  .review-card .stars { font-size: 18px; margin-bottom: 16px; display: block; }
+  .review-card blockquote {
+    font-family: var(--serif);
+    font-size: 20px;
+    line-height: 1.4;
+    margin: 0 0 20px;
+    color: var(--dark);
+  }
+  .review-card cite { color: var(--muted); font-style: normal; font-size: 14px; }
+
+  /* ── Contact ── */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+    align-items: stretch;
+  }
+  .contact-info h2 { font-size: clamp(32px, 4vw, 44px); margin-bottom: 32px; color: var(--bg); }
+  .address { font-size: 18px; margin: 0 0 8px; }
+  .phone-link {
+    font-family: var(--serif);
+    font-size: 28px;
+    color: var(--accent);
+    display: inline-block;
+    margin-bottom: 32px;
+    transition: color 0.2s;
+  }
+  .phone-link:hover { color: var(--bg); }
+  .hours { margin-bottom: 36px; }
+  .hours-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(250, 246, 241, 0.1);
+    font-size: 15px;
+  }
+  .hours-row:last-child { border: none; }
+  .hours-row span:first-child { color: rgba(250, 246, 241, 0.7); }
+  .contact-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .section-dark .btn-primary { background: var(--accent); color: var(--bg); }
+  .section-dark .btn-primary:hover { background: var(--bg); color: var(--dark); }
+  .section-dark .btn-secondary { color: var(--bg); border-color: var(--bg); }
+  .section-dark .btn-secondary:hover { background: var(--bg); color: var(--dark); }
+  .map {
+    min-height: 420px;
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--bg-alt);
+  }
+
+  /* ── Footer ── */
+  footer {
+    padding: 40px 6vw;
+    background: var(--dark);
+    color: rgba(250, 246, 241, 0.6);
+    border-top: 1px solid rgba(250, 246, 241, 0.1);
+    text-align: center;
+  }
+  .footer-brand { font-family: var(--serif); font-size: 20px; color: var(--bg); margin: 0 0 8px; }
+  .footer-meta { font-size: 13px; margin: 0; }
+
+  /* ── Mobile ── */
+  @media (max-width: 800px) {
+    .nav-links { display: none; }
+    .hero, .about, .contact-grid {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+    .hero { padding: 40px 6vw 60px; min-height: auto; }
+    .hero-image { height: 400px; order: -1; }
+    .about-image { aspect-ratio: 4/3; }
+    .gallery { grid-template-columns: repeat(2, 1fr); }
+    .section { padding: 60px 6vw; }
+    .map { min-height: 300px; }
+  }
+</style>
